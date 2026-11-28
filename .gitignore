@@ -20,3 +20,5 @@ package-lock.json
 generated_song.sesi
 lib/kits
 make/*.sesi
+sesi_modules
+SesiDo

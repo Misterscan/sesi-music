@@ -1,12 +1,13 @@
 # 🎵 Sesi Music
 
 <p align="center">
-  <img src="static/favicon.svg" alt="Sesi Music">
+  <img src="static/favicon.svg" alt="Sesi Music" height="256">
   <br><br>
-  <img src="badges/version.svg" alt="sesi v1.9.2" height="25">
-  <img src="badges/server.svg" alt="server :8080" height="25">
-  <img src="badges/license.svg" alt="license MIT" height="25">
-  <img src="badges/soundfont.svg" alt="soundfont GeneralUser GS" height="25">
+  <img src="badges/app.svg" alt="App version" height="25">
+  <img src="badges/version.svg" alt="Sesi v1.9.2" height="25">
+  <img src="badges/server.svg" alt="Server :8080" height="25">
+  <img src="badges/license.svg" alt="License MIT" height="25">
+  <img src="badges/soundfont.svg" alt="SoundFont Lib GeneralUser GS" height="25">
 </p>
 
 **A music generation studio powered by [Sesi](https://www.npmjs.com/package/@misterscan/sesi). Compose, synthesize, and serve audio from a single project.**
@@ -57,6 +58,8 @@ npm install -g
 ```env
 GEMINI_API_KEY=your-api-key-here
 SESI_PASSWORD=your-password-here
+BRIEF_MODEL=your-brief-model-here
+GENERATION_MODEL=your-generation-model-here
 ```
 
 ### 2. Launch the web studio
@@ -242,6 +245,9 @@ npm run build   # Rebuild frontend (create/frontend.sesi)
 | `GEMINI_API_KEY` | Google Gemini API key for AI model calls            |
 | `OPENAI_API_KEY`  | OpenAI API key for AI model calls                  |
 | `SESI_PASSWORD`  | Passphrase for encrypted `.sesi` files and database |
+| `BRIEF_MODEL`    | Model used for generating musical briefs           |
+| `GENERATION_MODEL` | Model used for code generation and revision      |
+> If not set, defaults and their respective fallback models will be used.
 
 ---
 

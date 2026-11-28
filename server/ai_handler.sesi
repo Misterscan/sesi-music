@@ -46,9 +46,9 @@ export fn handle_ai(req) {
       let brief = ""
       let errMsg = ""
 
-      try { brief = model("gpt-6-luna") {thinkingLevel: "low"} {stage1_prompt} }
+      try { brief = model(env("BRIEF_MODEL", "gpt-6-luna")) {thinkingLevel: "low"} {stage1_prompt} }
       catch (e) { errMsg = e.message
-        try { brief = model("gemini-3.5-flash-lite") {thinkingLevel: "low"} {stage1_prompt} }
+        try { brief = model(env("BRIEF_MODEL", "gemini-3.5-flash-lite")) {thinkingLevel: "low"} {stage1_prompt} }
         catch (err2) {
           show "Stage 1 Error:" e err2
           return {status: 500, headers: {"Content-Type": "application/json"}, body: to_json({error: "Failed to generate brief: " + str(e + err2)})}
@@ -73,13 +73,13 @@ export fn handle_ai(req) {
         
         try {
           if attempt == 0 {
-            try { code =  model("gpt-6.2-sol") {thinkingLevel: "medium", max_tokens: 20000} {current_prompt} }
-            catch { code = model("gemini-4-hydrogen") {thinkingLevel: "medium", max_tokens: 20000} {current_prompt} }
+            try { code =  model(env("GENERATION_MODEL", "gpt-6.2-sol")) {thinkingLevel: "medium", max_tokens: 20000} {current_prompt} }
+            catch { code = model(env("GENERATION_MODEL", "gemini-4-hydrogen")) {thinkingLevel: "medium", max_tokens: 20000} {current_prompt} }
             show "Cost for this run: $" model_usage().total_cost_usd " USD"
           } else {
             show "--> Attempt" attempt_num "Repairing code..."
-            try { code = model("gpt-6.1-terra") {thinkingLevel: "medium", max_tokens: 25000} {current_prompt} }
-            catch { code = model("gemini-3.8-flash") {thinkingLevel: "medium", max_tokens: 25000} {current_prompt} }
+            try { code = model(env("GENERATION_MODEL", "gpt-6.1-terra")) {thinkingLevel: "medium", max_tokens: 25000} {current_prompt} }
+            catch { code = model(env("GENERATION_MODEL", "gemini-3.8-flash")) {thinkingLevel: "medium", max_tokens: 25000} {current_prompt} }
             show "Cost for this run (repair "attempt_num"): $" model_usage().total_cost_usd " USD"
           }
           
@@ -149,8 +149,8 @@ export fn handle_ai(req) {
 
     try {
       let new_code = ""
-      try { new_code = model("gpt-6.2-sol") {thinkingLevel: "medium", max_tokens: 20000} {revise_prompt} }
-      catch { new_code = model("gemini-4-hydrogen") {thinkingLevel: "medium", max_tokens: 20000} {revise_prompt} }
+      try { new_code = model(env("GENERATION_MODEL", "gpt-6.2-sol")) {thinkingLevel: "medium", max_tokens: 20000} {revise_prompt} }
+      catch { new_code = model(env("GENERATION_MODEL", "gemini-4-hydrogen")) {thinkingLevel: "medium", max_tokens: 20000} {revise_prompt} }
       show "Cost for this run: $" model_usage().total_cost_usd " USD"
       new_code = clean_code(new_code)
       Safe.writeFile(generated_song_path, new_code)

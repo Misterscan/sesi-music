@@ -150,7 +150,7 @@ allow 'lib/presets' in as Presets
 4. Use Presets.sf2 for instruments: let inst = Audio.sf2(\"sf2/GeneralUser-GS.sf2\", {instrument: <GM_ID>})
 5. Refer to the GM instrument list provided to find the correct GM_ID integers.
 6. For drums, you MUST use the provided preset functions: Presets.kick, Presets.snare, Presets.hat, Presets.clap.
-7. After loading your sound samples in a try/catch, clean up the generated sounds with a finally block with trash(\"sample.wav\", true).
+7. After loading your sound samples in a try/catch, clean up the generated sounds with a finally block with trash(\"sample.wav\", true). DO NOT WRITE A FINALLY BLOCK WITHOUT CATCHING ERRORS FIRST.
 8. Use Presets.step_sequence(pattern, instrument_fn, BPM) to create drum beats easily.
 9. Structure your songs logically! Build tracks using arrays and push(). Use loops or arrays to arrange sections.
 10. Keep the full arrangement aligned to the requested total length conceptually.
@@ -182,10 +182,10 @@ export fn get_stage1_prompt(prompt_text: string, config_text: string) -> string 
 }
 
 export fn get_stage2_prompt(brief: string) -> string {
-  if brief | contains("cover art") {
+  if brief | to_lower | contains("cover art") || brief | to_lower | contains("cover artwork") || brief | to_lower | contains("art") {
     STAGE2_SYS = STAGE2_SYS | swap(
       "16. After render_song, ALWAYS export MIDI by calling: Audio.midi(\"output.mid\", all_tracks)\n",
-      "16. After render_song, ALWAYS export MIDI by calling: Audio.midi(\"output.mid\", all_tracks)\n17. ONLY IF THE USER REQUESTS COVER ART, refer to the following documentation for drawing images using the std/draw API (only use pixel-based buffer, not the SVG!):\n" + cover_art_guidelines
+      "16. After render_song, ALWAYS export MIDI by calling: Audio.midi(\"output.mid\", all_tracks)\n17. FOR COVER ART, refer to the following documentation for drawing images using the std/draw API (only use pixel-based buffer, not the SVG!):\n" + cover_art_guidelines
     )
   }
   prompt stage2_prompt {STAGE2_SYS "
